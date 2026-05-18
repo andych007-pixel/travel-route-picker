@@ -35,3 +35,30 @@ node .\export_routes_csv.mjs
 ```
 
 目前 `build_route_picker.mjs` 已經寫入兩個來源：`channel_videos_enriched.json` 與 `dd1717_videos_enriched.json`。新增頻道時，需要把新的 enriched JSON 加到 `inputs`。
+
+## 在其他電腦接手時可以這樣說
+
+把下面這段貼給 Codex 或其他 AI：
+
+```text
+請接手我的微旅行路線網站專案。
+
+GitHub repo:
+https://github.com/andych007-pixel/travel-route-picker
+
+網站:
+https://andych007-pixel.github.io/travel-route-picker/
+
+請先 clone repo，閱讀 README.md、使用說明.md、系統架構研究與建議.md。
+這個專案用 GitHub Pages 的 main 分支 /docs 資料夾部署，不用 GitHub Actions。
+
+更新流程：
+1. 修改資料或腳本。
+2. 執行 `node .\build_route_picker.mjs` 重新產生 `docs/index.html` 和 `docs/routes_data.json`。
+3. 需要 CSV 時執行 `node .\export_routes_csv.mjs`。
+4. `git add .`
+5. `git commit -m "Update travel routes"`
+6. `git push`
+
+請不要改成付費服務。優先維持免費架構：GitHub Pages + Notion + Google Sheet。
+```
