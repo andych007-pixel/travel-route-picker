@@ -2,6 +2,10 @@
 
 這是一個多電腦協作的旅行路線資料庫與查詢介面。
 
+# Micro Travel Route Picker
+
+This project helps non-technical users organize scattered travel information into a structured, searchable route-planning system. It is designed for family trips, pet-friendly travel, child-friendly restaurants, transportation constraints, parking availability, business hours, and weather-sensitive itinerary planning.
+
 ## 目前內容
 
 - 老張微旅行：122 條路線
