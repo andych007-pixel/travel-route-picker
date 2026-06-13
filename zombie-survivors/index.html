@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>殭屍防線 Zombie Defense</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 遊戲畫布 -->
+    <div id="stage">
+      <canvas id="game"></canvas>
+
+      <!-- 頂部 HUD -->
+      <div id="hud">
+        <div class="hud-item" title="金錢">💰 <span id="hud-money">0</span></div>
+        <div class="hud-item" title="基地血量">🏠 <span id="hud-base">100</span></div>
+        <div class="hud-item" title="波次">🌊 <span id="hud-wave">0</span></div>
+        <div class="hud-item" title="擊殺">💀 <span id="hud-kills">0</span></div>
+        <button id="btn-mute" class="icon-btn" title="音效開關">🔊</button>
+      </div>
+
+      <!-- 波次提示 -->
+      <div id="wave-banner" class="hidden"></div>
+
+      <!-- 開始畫面 -->
+      <div id="overlay-start" class="overlay">
+        <div class="panel">
+          <h1>殭屍防線</h1>
+          <p class="subtitle">Zombie Defense</p>
+          <p class="desc">守住中央基地，蓋砲塔擋下四面湧來的殭屍。<br>擊殺賺錢、波次間升級，撐越久越強。</p>
+          <ul class="tips">
+            <li>🖱️ / 👆 下方選砲塔 → 點空格放置</li>
+            <li>點已蓋好的砲塔可<strong>升級</strong>或<strong>拆除</strong></li>
+            <li>按「下一波」開始進攻，存活就有獎金</li>
+          </ul>
+          <button id="btn-start" class="big-btn">開始遊戲</button>
+        </div>
+      </div>
+
+      <!-- 結束畫面 -->
+      <div id="overlay-over" class="overlay hidden">
+        <div class="panel">
+          <h1>基地淪陷</h1>
+          <p class="desc">你撐到了第 <span id="final-wave">0</span> 波，擊殺 <span id="final-kills">0</span> 隻殭屍。</p>
+          <button id="btn-restart" class="big-btn">再來一次</button>
+        </div>
+      </div>
+
+      <!-- 砲塔升級面板 -->
+      <div id="tower-panel" class="hidden">
+        <div class="tp-head">
+          <span id="tp-icon">🔫</span>
+          <span id="tp-name">機槍塔</span>
+          <span id="tp-level">Lv.1</span>
+          <button id="tp-close" class="icon-btn">✕</button>
+        </div>
+        <div class="tp-stats">
+          <span>傷害 <b id="tp-dmg">0</b></span>
+          <span>射程 <b id="tp-range">0</b></span>
+          <span>射速 <b id="tp-rate">0</b></span>
+        </div>
+        <div class="tp-actions">
+          <button id="tp-upgrade" class="tp-btn up">升級 💰<span id="tp-upcost">0</span></button>
+          <button id="tp-sell" class="tp-btn sell">拆除 💰<span id="tp-sellval">0</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部商店 + 波次控制 -->
+    <div id="dock">
+      <div id="shop"></div>
+      <button id="btn-wave" class="wave-btn">下一波 ▶</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
